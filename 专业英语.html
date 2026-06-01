@@ -1,0 +1,2965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechVocab 记背默</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    .app {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #f8fafc;
+    }
+
+    .title p {
+      margin: 8px 0 0;
+      color: #93c5fd;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #e5e7eb;
+      background: #1e293b;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #334155;
+      transform: translateY(-1px);
+    }
+
+    button.active,
+    button.primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    button.success {
+      background: #16a34a;
+    }
+
+    button.warning {
+      background: #ca8a04;
+    }
+
+    button.danger {
+      background: #dc2626;
+    }
+
+    button.gray {
+      background: #475569;
+    }
+
+    .top-tools {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+    }
+
+    .main {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      min-height: 620px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.show {
+      display: block;
+    }
+
+    .small {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+
+    .card {
+      min-height: 380px;
+      background: linear-gradient(145deg, #1e293b, #020617);
+      border: 1px solid #334155;
+      border-radius: 22px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .word {
+      font-size: clamp(34px, 8vw, 52px);
+      font-weight: bold;
+      color: #f8fafc;
+      text-align: center;
+      word-break: normal;
+      overflow-wrap: normal;
+      white-space: normal;
+      line-height: 1.2;
+      max-width: 100%;
+    }
+
+    .word.long-word {
+      font-size: clamp(28px, 6.8vw, 48px);
+    }
+
+    .word.abbr-word {
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .meaning {
+      margin-top: 24px;
+      font-size: 34px;
+      font-weight: 800;
+      color: #38bdf8;
+      text-align: center;
+    }
+
+    .extra {
+      margin-top: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .abbr-full {
+      margin-top: 18px;
+      color: #38bdf8;
+      font-size: clamp(24px, 4.6vw, 34px);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+
+    .abbr-cn {
+      margin-top: 12px;
+      color: #cbd5e1;
+      font-size: clamp(16px, 3.2vw, 22px);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .answer-line {
+      line-height: 1.9;
+    }
+
+    .answer-label {
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .answer-main {
+      color: #f8fafc;
+      font-weight: 800;
+    }
+
+    .answer-full {
+      color: #38bdf8;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .answer-cn {
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #334155;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .hint-line {
+      margin-top: 14px;
+      text-align: center;
+      color: #93c5fd;
+      font-size: 14px;
+    }
+
+    .word-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      max-height: 560px;
+      overflow-y: auto;
+      padding-right: 6px;
+      scroll-behavior: smooth;
+    }
+
+    .word-list:focus {
+      outline: 1px solid #38bdf8;
+      outline-offset: 4px;
+    }
+
+    .word-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .word-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .word-meaning {
+      display: inline-block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 8px;
+    }
+
+    .word-info {
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .empty {
+      text-align: center;
+      color: #94a3b8;
+      padding: 40px 0;
+    }
+
+    .write-box {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 24px;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      display: none;
+      line-height: 1.8;
+      width: 100%;
+      max-width: 560px;
+      text-align: left;
+    }
+
+    .result.correct {
+      display: block;
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid #16a34a;
+      color: #bbf7d0;
+    }
+
+    .result.wrong {
+      display: block;
+      background: rgba(220, 38, 38, 0.15);
+      border: 1px solid #dc2626;
+      color: #fecaca;
+    }
+
+    .question-type {
+      color: #93c5fd;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .word-rail-wrap {
+      margin-top: 24px;
+      padding: 16px;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .word-rail-title {
+      color: #93c5fd;
+      font-size: 14px;
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .word-rail {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 4px 12px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .word-rail::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .word-rail::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 999px;
+    }
+
+    .rail-item {
+      flex: 0 0 auto;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: 15px;
+      white-space: nowrap;
+      width: 150px;
+      overflow: hidden;
+      transition: 0.2s;
+      user-select: none;
+    }
+
+    .rail-word {
+      display: block;
+      color: #f8fafc;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .rail-meaning {
+      display: block;
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .rail-item:hover {
+      border-color: #38bdf8;
+      color: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .rail-item.current {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    .rail-item.wrong-mark {
+      border-color: #ef4444;
+    }
+
+    .mode-mini-tools {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+
+    .library-mode-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .category-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      background: #243247;
+    }
+
+    .category-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .category-count {
+      color: #38bdf8;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .category-preview {
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 850px) {
+      .app {
+        padding: 18px;
+      }
+
+      .header {
+        align-items: flex-start;
+      }
+
+      .toolbar button {
+        padding: 10px 14px;
+        font-size: 15px;
+      }
+
+      .word {
+        font-size: clamp(30px, 8.5vw, 42px);
+      }
+
+      .word.long-word {
+        font-size: clamp(25px, 7.2vw, 36px);
+      }
+
+      .meaning {
+        font-size: 26px;
+      }
+
+      .card {
+        padding: 24px;
+        min-height: 360px;
+      }
+
+      .word-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .word {
+        font-size: clamp(28px, 8vw, 36px);
+      }
+
+      .word.long-word {
+        font-size: clamp(22px, 6.4vw, 30px);
+      }
+
+      .main {
+        padding: 16px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="title">
+        <h1>TechVocab 记背默</h1>
+        <p>专业英语单词记忆系统：记、背、默、提问、错题复习</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="active" onclick="switchMode('library', this)">单词库</button>
+        <button onclick="switchMode('memory', this)">记忆模式</button>
+        <button onclick="switchMode('recite', this)">背诵模式</button>
+        <button onclick="switchMode('write', this)">默写模式</button>
+        <button onclick="switchMode('question', this)">提问模式</button>
+        <button onclick="switchMode('wrong', this)">错题本</button>
+      </div>
+    </div>
+
+    <div class="top-tools">
+      <button class="danger" onclick="resetProgress()">重置学习记录</button>
+    </div>
+
+    <main class="main">
+      <section id="library" class="mode-panel show">
+        <h2>单词库</h2>
+        <p class="small">全局模式会直接显示全部单词；局部模式会先按照分类展示大框架，点击分类后再查看里面的单词。单词库支持键盘滚动：↑ 向上，↓ 向下，PageUp/PageDown 快速滚动。</p>
+
+        <div class="library-mode-bar">
+          <button id="globalLibraryBtn" class="active" onclick="setLibraryViewMode('global')">全局模式</button>
+          <button id="localLibraryBtn" onclick="setLibraryViewMode('local')">局部模式</button>
+        </div>
+
+        <div id="libraryList"></div>
+      </section>
+
+      <section id="memory" class="mode-panel">
+        <h2>记忆模式</h2>
+        <p class="small">直接看英文和中文。电脑：← 上一个，→ 下一个。手机：点卡片等同空格，左滑下一个，右滑上一个。</p>
+
+        <div class="card">
+          <div class="word" id="memoryWord"></div>
+          <div class="meaning" id="memoryMeaning"></div>
+          <div class="extra" id="memoryExtra"></div>
+          <div class="tag" id="memoryTag"></div>
+        </div>
+
+        <div class="actions">
+          <button class="gray" onclick="prevMemoryWord()">上一个</button>
+          <button class="gray" onclick="nextMemoryWord()">下一个</button>
+        </div>
+
+        <div class="hint-line">电脑：← 上一个 ｜ → 下一个<br>手机：左滑下一个 ｜ 右滑上一个</div>
+
+        <div class="word-rail-wrap">
+          <div class="word-rail-title">快速单词滚轴：电脑可用鼠标滚轮/触控板横向滚动；手机可左右滑动。蓝色为当前单词。</div>
+          <div class="word-rail" id="memoryRail"></div>
+        </div>
+      </section>
+
+      <section id="recite" class="mode-panel">
+        <h2>背诵模式</h2>
+        <p class="small">只看英文，先在脑中回忆中文。电脑：← 上一个，→ 下一个，空格显示/隐藏答案。手机：点卡片显示/隐藏答案，左滑下一个，右滑上一个。</p>
+
+        <div class="card">
+          <div class="word" id="reciteWord"></div>
+          <div class="meaning" id="reciteMeaning" style="display:none;"></div>
+          <div class="extra" id="reciteExtra" style="display:none;"></div>
+          <div class="tag" id="reciteTag"></div>
+        </div>
+
+        <div class="actions">
+          <button class="gray" onclick="prevReciteWord()">上一个</button>
+          <button class="primary" onclick="toggleReciteAnswer()">显示/隐藏答案</button>
+          <button class="gray" onclick="nextReciteWord()">下一个</button>
+        </div>
+
+        <div class="hint-line">电脑：← 上一个 ｜ → 下一个 ｜ 空格显示/隐藏答案<br>手机：点卡片显示/隐藏答案 ｜ 左滑下一个 ｜ 右滑上一个</div>
+
+        <div class="word-rail-wrap">
+          <div class="word-rail-title">快速单词滚轴：电脑可用鼠标滚轮/触控板横向滚动；手机可左右滑动。蓝色为当前单词。</div>
+          <div class="word-rail" id="reciteRail"></div>
+        </div>
+      </section>
+
+      <section id="write" class="mode-panel">
+        <h2>默写模式</h2>
+        <p class="small">看中文，输入英文。电脑：← 上一个，→ 下一个，空格检查/隐藏答案。手机：点卡片检查/隐藏答案，左滑下一个，右滑上一个。</p>
+
+        <div class="card">
+          <div class="meaning" id="writeMeaning"></div>
+          <div class="extra" id="writeExtra"></div>
+          <div class="tag" id="writeTag"></div>
+
+          <div class="write-box">
+            <input id="writeInput" placeholder="请输入英文单词或缩略词..." onkeydown="handleWriteEnter(event)">
+            <div class="result" id="writeResult"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" onclick="toggleWriteCheck()">检查/隐藏答案</button>
+          <button class="gray" onclick="prevWriteWord()">上一个</button>
+          <button class="gray" onclick="nextWriteWord()">下一个</button>
+        </div>
+
+        <div class="hint-line">电脑：← 上一个 ｜ → 下一个 ｜ 空格检查/隐藏答案<br>手机：点卡片检查/隐藏答案 ｜ 左滑下一个 ｜ 右滑上一个</div>
+
+        <div class="mode-mini-tools">
+          <button class="warning" onclick="shuffleWriteMode()">打乱默写顺序</button>
+        </div>
+
+        <div class="word-rail-wrap">
+          <div class="word-rail-title">快速单词滚轴：电脑可用鼠标滚轮/触控板横向滚动；手机可左右滑动。蓝色为当前单词。</div>
+          <div class="word-rail" id="writeRail"></div>
+        </div>
+      </section>
+
+      <section id="question" class="mode-panel">
+        <h2>提问模式</h2>
+        <p class="small">系统会随机提问。电脑：← 上一个，→ 下一个，空格检查/隐藏答案。手机：点卡片检查/隐藏答案，左滑下一题，右滑上一题。</p>
+
+        <div class="card">
+          <div class="question-type" id="questionType"></div>
+          <div class="word" id="questionPrompt"></div>
+          <div class="extra" id="questionExtra"></div>
+
+          <div class="write-box">
+            <input id="questionInput" placeholder="请输入答案..." onkeydown="handleQuestionEnter(event)">
+            <div class="result" id="questionResult"></div>
+          </div>
+
+          <div class="tag" id="questionTag"></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" onclick="toggleQuestionCheck()">检查/隐藏答案</button>
+          <button class="warning" onclick="showQuestionAnswer()">显示答案</button>
+          <button class="gray" onclick="prevQuestion()">上一题</button>
+          <button class="gray" onclick="nextQuestion()">下一题</button>
+        </div>
+
+        <div class="hint-line">电脑：← 上一题 ｜ → 下一题 ｜ 空格检查/隐藏答案<br>手机：点卡片检查/隐藏答案 ｜ 左滑下一题 ｜ 右滑上一题</div>
+
+        <div class="mode-mini-tools">
+          <button class="warning" onclick="shuffleQuestionMode()">打乱提问顺序</button>
+        </div>
+
+        <div class="word-rail-wrap">
+          <div class="word-rail-title">快速单词滚轴：电脑可用鼠标滚轮/触控板横向滚动；手机可左右滑动。蓝色为当前题目。</div>
+          <div class="word-rail" id="questionRail"></div>
+        </div>
+      </section>
+
+      <section id="wrong" class="mode-panel">
+        <h2>错题本</h2>
+        <p class="small">答错或不认识的单词会自动进入这里。</p>
+        <div class="word-list" id="wrongList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const defaultWords = [
+          {
+                "id": 1,
+                "word": "Transistor",
+                "meaning": "晶体管",
+                "category": "硬件"
+          },
+          {
+                "id": 2,
+                "word": "Semiconductor",
+                "meaning": "半导体",
+                "category": "硬件"
+          },
+          {
+                "id": 3,
+                "word": "Miniaturization",
+                "meaning": "微缩化",
+                "category": "硬件"
+          },
+          {
+                "id": 4,
+                "word": "Register",
+                "meaning": "寄存器",
+                "category": "计算机组成"
+          },
+          {
+                "id": 5,
+                "word": "Cache",
+                "meaning": "高速缓存",
+                "category": "计算机组成"
+          },
+          {
+                "id": 6,
+                "word": "Drive",
+                "meaning": "驱动器",
+                "category": "计算机组成"
+          },
+          {
+                "id": 7,
+                "word": "Comparator",
+                "meaning": "比较器",
+                "category": "电路"
+          },
+          {
+                "id": 8,
+                "word": "Capacitor",
+                "meaning": "电容器",
+                "category": "电路"
+          },
+          {
+                "id": 9,
+                "word": "Microprocessor",
+                "meaning": "微处理器",
+                "category": "硬件"
+          },
+          {
+                "id": 10,
+                "word": "Latch",
+                "meaning": "锁存器",
+                "category": "电路"
+          },
+          {
+                "id": 11,
+                "word": "Buffer",
+                "meaning": "缓冲器",
+                "category": "电路"
+          },
+          {
+                "id": 12,
+                "word": "Microcontroller",
+                "meaning": "微控制器",
+                "category": "硬件"
+          },
+          {
+                "id": 13,
+                "word": "Assembler",
+                "meaning": "汇编器",
+                "category": "编程"
+          },
+          {
+                "id": 14,
+                "word": "Transducer",
+                "meaning": "传感器",
+                "category": "硬件"
+          },
+          {
+                "id": 15,
+                "word": "Oscillator",
+                "meaning": "振荡器",
+                "category": "电路"
+          },
+          {
+                "id": 16,
+                "word": "Actuator",
+                "meaning": "激励器",
+                "category": "硬件"
+          },
+          {
+                "id": 17,
+                "word": "Integrator",
+                "meaning": "积分器",
+                "category": "电路"
+          },
+          {
+                "id": 18,
+                "word": "Damping",
+                "meaning": "衰减",
+                "category": "信号处理"
+          },
+          {
+                "id": 19,
+                "word": "Subrange",
+                "meaning": "子区",
+                "category": "信号处理"
+          },
+          {
+                "id": 20,
+                "word": "Multipass",
+                "meaning": "多通道",
+                "category": "信号处理"
+          },
+          {
+                "id": 21,
+                "word": "Interpolation",
+                "meaning": "插值",
+                "category": "信号处理"
+          },
+          {
+                "id": 22,
+                "word": "Regulator",
+                "meaning": "稳压器",
+                "category": "电路"
+          },
+          {
+                "id": 23,
+                "word": "Conductivity",
+                "meaning": "导电性",
+                "category": "材料"
+          },
+          {
+                "id": 24,
+                "word": "Heatsink",
+                "meaning": "散热片",
+                "category": "硬件"
+          },
+          {
+                "id": 25,
+                "word": "Series",
+                "meaning": "串联",
+                "category": "电路"
+          },
+          {
+                "id": 26,
+                "word": "Inductor",
+                "meaning": "电感器",
+                "category": "电路"
+          },
+          {
+                "id": 27,
+                "word": "Rectifier",
+                "meaning": "整流器",
+                "category": "电路"
+          },
+          {
+                "id": 28,
+                "word": "Crowbar",
+                "meaning": "短路器",
+                "category": "电路"
+          },
+          {
+                "id": 29,
+                "word": "Overvoltage",
+                "meaning": "过压",
+                "category": "电路"
+          },
+          {
+                "id": 30,
+                "word": "Crystal",
+                "meaning": "晶体",
+                "category": "电路"
+          },
+          {
+                "id": 31,
+                "word": "Detector",
+                "meaning": "检波器",
+                "category": "电路"
+          },
+          {
+                "id": 32,
+                "word": "Backplane",
+                "meaning": "底板，背板",
+                "category": "硬件"
+          },
+          {
+                "id": 33,
+                "word": "Decibel",
+                "meaning": "分贝",
+                "category": "通信"
+          },
+          {
+                "id": 34,
+                "word": "Feeding",
+                "meaning": "馈电",
+                "category": "通信"
+          },
+          {
+                "id": 35,
+                "word": "Interference",
+                "meaning": "干扰",
+                "category": "通信"
+          },
+          {
+                "id": 36,
+                "word": "Overlord",
+                "meaning": "过载",
+                "category": "通信"
+          },
+          {
+                "id": 37,
+                "word": "Antenna",
+                "meaning": "天线",
+                "category": "通信"
+          },
+          {
+                "id": 38,
+                "word": "Upstream",
+                "meaning": "上行比特流",
+                "category": "通信"
+          },
+          {
+                "id": 39,
+                "word": "Downstream",
+                "meaning": "下行比特流",
+                "category": "通信"
+          },
+          {
+                "id": 40,
+                "word": "Vocoder",
+                "meaning": "声码器",
+                "category": "通信"
+          },
+          {
+                "id": 41,
+                "word": "Synchronization",
+                "meaning": "同步",
+                "category": "通信"
+          },
+          {
+                "id": 42,
+                "word": "Payload",
+                "meaning": "有效负荷",
+                "category": "通信"
+          },
+          {
+                "id": 43,
+                "word": "Simplex",
+                "meaning": "单向通信",
+                "category": "通信"
+          },
+          {
+                "id": 44,
+                "word": "Modem",
+                "meaning": "调制解调器",
+                "category": "通信"
+          },
+          {
+                "id": 45,
+                "word": "Cable",
+                "meaning": "电缆",
+                "category": "通信"
+          },
+          {
+                "id": 46,
+                "word": "Outlet",
+                "meaning": "电源插座",
+                "category": "硬件"
+          },
+          {
+                "id": 47,
+                "word": "Ethernet",
+                "meaning": "以太网",
+                "category": "网络"
+          },
+          {
+                "id": 48,
+                "word": "Peripheral",
+                "meaning": "外设",
+                "category": "计算机组成"
+          },
+          {
+                "id": 49,
+                "word": "Synthesis",
+                "meaning": "综合",
+                "category": "EDA"
+          },
+          {
+                "id": 50,
+                "word": "Simulation",
+                "meaning": "模拟",
+                "category": "EDA"
+          },
+          {
+                "id": 51,
+                "word": "Schematic",
+                "meaning": "原理图",
+                "category": "EDA"
+          },
+          {
+                "id": 52,
+                "word": "Metallization",
+                "meaning": "金属化",
+                "category": "材料"
+          },
+          {
+                "id": 53,
+                "word": "Parallelism",
+                "meaning": "并行度",
+                "category": "计算机组成"
+          },
+          {
+                "id": 54,
+                "word": "Prototype",
+                "meaning": "样机",
+                "category": "工程"
+          },
+          {
+                "id": 55,
+                "word": "Cryptography",
+                "meaning": "密码学",
+                "category": "计算机"
+          },
+          {
+                "id": 56,
+                "word": "Stimuli",
+                "meaning": "激励源",
+                "category": "信号处理"
+          },
+          {
+                "id": 57,
+                "word": "Impedance",
+                "meaning": "阻抗",
+                "category": "电路"
+          },
+          {
+                "id": 58,
+                "word": "Declaration",
+                "meaning": "声明",
+                "category": "编程"
+          },
+          {
+                "id": 59,
+                "word": "Annotation",
+                "meaning": "标注",
+                "category": "编程"
+          },
+          {
+                "id": 60,
+                "word": "Statement",
+                "meaning": "语句",
+                "category": "编程"
+          },
+          {
+                "id": 61,
+                "word": "Aliasing",
+                "meaning": "混叠",
+                "category": "信号处理"
+          },
+          {
+                "id": 62,
+                "word": "Digitization",
+                "meaning": "数字化",
+                "category": "信号处理"
+          },
+          {
+                "id": 63,
+                "word": "Smoothing",
+                "meaning": "平滑（滤波）",
+                "category": "信号处理"
+          },
+          {
+                "id": 64,
+                "word": "Spectrum",
+                "meaning": "频谱",
+                "category": "信号处理"
+          },
+          {
+                "id": 65,
+                "word": "Emulation",
+                "meaning": "仿真",
+                "category": "计算机"
+          },
+          {
+                "id": 66,
+                "word": "Compatibility",
+                "meaning": "兼容性",
+                "category": "系统"
+          },
+          {
+                "id": 67,
+                "word": "Multiplier",
+                "meaning": "乘法器",
+                "category": "计算机组成"
+          },
+          {
+                "id": 68,
+                "word": "Accumulator",
+                "meaning": "累加器",
+                "category": "计算机组成"
+          },
+          {
+                "id": 69,
+                "word": "Shifter",
+                "meaning": "移位器",
+                "category": "计算机组成"
+          },
+          {
+                "id": 70,
+                "word": "Mantissa",
+                "meaning": "尾数",
+                "category": "计算机组成"
+          },
+          {
+                "id": 71,
+                "word": "Exponent",
+                "meaning": "指数",
+                "category": "数学/计算机"
+          },
+          {
+                "id": 72,
+                "word": "Filtering",
+                "meaning": "滤波",
+                "category": "信号处理"
+          },
+          {
+                "id": 73,
+                "word": "Microphone",
+                "meaning": "扩音器",
+                "category": "仪器"
+          },
+          {
+                "id": 74,
+                "word": "Thermocouple",
+                "meaning": "热电偶",
+                "category": "仪器"
+          },
+          {
+                "id": 75,
+                "word": "Ripple",
+                "meaning": "波纹",
+                "category": "信号处理"
+          },
+          {
+                "id": 76,
+                "word": "Passband",
+                "meaning": "通带",
+                "category": "信号处理"
+          },
+          {
+                "id": 77,
+                "word": "Stopband",
+                "meaning": "阻带",
+                "category": "信号处理"
+          },
+          {
+                "id": 78,
+                "word": "Playback",
+                "meaning": "重放",
+                "category": "多媒体"
+          },
+          {
+                "id": 79,
+                "word": "Encoding",
+                "meaning": "编码",
+                "category": "计算机"
+          },
+          {
+                "id": 80,
+                "word": "Bunching",
+                "meaning": "聚束",
+                "category": "信号处理"
+          },
+          {
+                "id": 81,
+                "word": "Oscilloscope",
+                "meaning": "示波器",
+                "category": "仪器"
+          },
+          {
+                "id": 82,
+                "word": "Psychoacoustics",
+                "meaning": "心理声学",
+                "category": "信号处理"
+          },
+          {
+                "id": 83,
+                "word": "Handoff",
+                "meaning": "越区切换",
+                "category": "通信"
+          },
+          {
+                "id": 84,
+                "word": "Telepresence",
+                "meaning": "远程在位",
+                "category": "通信"
+          },
+          {
+                "id": 85,
+                "word": "Arithmetic",
+                "meaning": "算术",
+                "category": "数学/计算机"
+          },
+          {
+                "id": 86,
+                "word": "Dilation",
+                "meaning": "膨胀",
+                "category": "图像处理"
+          },
+          {
+                "id": 87,
+                "word": "Identification",
+                "meaning": "识别",
+                "category": "信号处理"
+          },
+          {
+                "id": 88,
+                "word": "Tomography",
+                "meaning": "层析成像",
+                "category": "图像处理"
+          },
+          {
+                "id": 89,
+                "word": "Distortion",
+                "meaning": "失真",
+                "category": "信号处理"
+          },
+          {
+                "id": 90,
+                "word": "Film",
+                "meaning": "胶卷",
+                "category": "图像处理"
+          },
+          {
+                "id": 91,
+                "word": "Deflection",
+                "meaning": "偏转",
+                "category": "电路"
+          },
+          {
+                "id": 92,
+                "word": "Frame",
+                "meaning": "画面",
+                "category": "图像处理"
+          },
+          {
+                "id": 93,
+                "word": "Refinement",
+                "meaning": "改进",
+                "category": "工程"
+          },
+          {
+                "id": 94,
+                "word": "Semantics",
+                "meaning": "语义",
+                "category": "编程"
+          },
+          {
+                "id": 95,
+                "word": "Stack",
+                "meaning": "堆栈",
+                "category": "编程"
+          },
+          {
+                "id": 96,
+                "word": "Compiler",
+                "meaning": "编译器",
+                "category": "编程"
+          },
+          {
+                "id": 97,
+                "word": "Array",
+                "meaning": "数组",
+                "category": "编程"
+          },
+          {
+                "id": 98,
+                "word": "Pointer",
+                "meaning": "指针",
+                "category": "编程"
+          },
+          {
+                "id": 99,
+                "word": "Kernel",
+                "meaning": "程序内核",
+                "category": "操作系统"
+          },
+          {
+                "id": 100,
+                "word": "Stimulus",
+                "meaning": "激励",
+                "category": "信号处理"
+          },
+          {
+                "id": 101,
+                "word": "Protocol",
+                "meaning": "协议",
+                "category": "网络"
+          },
+          {
+                "id": 102,
+                "word": "Endpoint",
+                "meaning": "端点",
+                "category": "网络"
+          },
+          {
+                "id": 103,
+                "word": "Impairment",
+                "meaning": "损害",
+                "category": "通信"
+          },
+          {
+                "id": 104,
+                "word": "Characterization",
+                "meaning": "特性描述",
+                "category": "工程"
+          },
+          {
+                "id": 105,
+                "word": "Particle",
+                "meaning": "粒子",
+                "category": "物理"
+          },
+          {
+                "id": 106,
+                "word": "Intensity",
+                "meaning": "强度",
+                "category": "物理"
+          },
+          {
+                "id": 107,
+                "word": "Cathode",
+                "meaning": "阴极",
+                "category": "电路"
+          },
+          {
+                "id": 108,
+                "word": "Attenuator",
+                "meaning": "衰减器",
+                "category": "电路"
+          },
+          {
+                "id": 109,
+                "word": "Raster",
+                "meaning": "光栅",
+                "category": "图像处理"
+          },
+          {
+                "id": 110,
+                "word": "Threshold",
+                "meaning": "门限",
+                "category": "信号处理"
+          },
+          {
+                "id": 111,
+                "word": "Probe",
+                "meaning": "探头",
+                "category": "仪器"
+          },
+          {
+                "id": 1001,
+                "word": "LSI",
+                "meaning": "Large-scale Integration",
+                "fullName": "Large-scale Integration",
+                "category": "缩略词"
+          },
+          {
+                "id": 1002,
+                "word": "VLSI",
+                "meaning": "Very Large-scale Integration",
+                "fullName": "Very Large-scale Integration",
+                "category": "缩略词"
+          },
+          {
+                "id": 1003,
+                "word": "MOS",
+                "meaning": "Metal-Oxide Semiconductor",
+                "fullName": "Metal-Oxide Semiconductor",
+                "category": "缩略词"
+          },
+          {
+                "id": 1004,
+                "word": "CMOS",
+                "meaning": "Complementary Metal-Oxide Semiconductor",
+                "fullName": "Complementary Metal-Oxide Semiconductor",
+                "category": "缩略词"
+          },
+          {
+                "id": 1005,
+                "word": "ECL",
+                "meaning": "Emitter Coupled Logic",
+                "fullName": "Emitter Coupled Logic",
+                "category": "缩略词"
+          },
+          {
+                "id": 1006,
+                "word": "ALU",
+                "meaning": "Arithmetic Logical Unit",
+                "fullName": "Arithmetic Logical Unit",
+                "category": "缩略词"
+          },
+          {
+                "id": 1007,
+                "word": "BIOS",
+                "meaning": "Basic Input/Output System",
+                "fullName": "Basic Input/Output System",
+                "category": "缩略词"
+          },
+          {
+                "id": 1008,
+                "word": "GBW",
+                "meaning": "Gain Bandwidth",
+                "fullName": "Gain Bandwidth",
+                "category": "缩略词"
+          },
+          {
+                "id": 1009,
+                "word": "DC",
+                "meaning": "Direct current",
+                "fullName": "Direct current",
+                "category": "缩略词"
+          },
+          {
+                "id": 1010,
+                "word": "AC",
+                "meaning": "Alternating current",
+                "fullName": "Alternating current",
+                "category": "缩略词"
+          },
+          {
+                "id": 1011,
+                "word": "GSM",
+                "meaning": "Global System for Mobile communications",
+                "fullName": "Global System for Mobile communications",
+                "category": "缩略词"
+          },
+          {
+                "id": 1012,
+                "word": "SCR",
+                "meaning": "Silicon Controlled Rectifier",
+                "fullName": "Silicon Controlled Rectifier",
+                "category": "缩略词"
+          },
+          {
+                "id": 1013,
+                "word": "TCXO",
+                "meaning": "Temperature Compensated Crystal Oscillator",
+                "fullName": "Temperature Compensated Crystal Oscillator",
+                "category": "缩略词"
+          },
+          {
+                "id": 1014,
+                "word": "VCO",
+                "meaning": "Voltage Controlled Oscillator",
+                "fullName": "Voltage Controlled Oscillator",
+                "category": "缩略词"
+          },
+          {
+                "id": 1015,
+                "word": "PLL",
+                "meaning": "Phase Locked Loop",
+                "fullName": "Phase Locked Loop",
+                "category": "缩略词"
+          },
+          {
+                "id": 1016,
+                "word": "VSWR",
+                "meaning": "Voltage Standing Wave Ratio",
+                "fullName": "Voltage Standing Wave Ratio",
+                "category": "缩略词"
+          },
+          {
+                "id": 1017,
+                "word": "FCC",
+                "meaning": "Federal Communications Commission",
+                "fullName": "Federal Communications Commission",
+                "category": "缩略词"
+          },
+          {
+                "id": 1018,
+                "word": "PTT",
+                "meaning": "Post Telephone and Telegraph Administration",
+                "fullName": "Post Telephone and Telegraph Administration",
+                "category": "缩略词"
+          },
+          {
+                "id": 1019,
+                "word": "CB",
+                "meaning": "Citizen’s Band",
+                "fullName": "Citizen’s Band",
+                "category": "缩略词"
+          },
+          {
+                "id": 1020,
+                "word": "MTSO",
+                "meaning": "Mobile Telephone Switching Office",
+                "fullName": "Mobile Telephone Switching Office",
+                "category": "缩略词"
+          },
+          {
+                "id": 1021,
+                "word": "MSC",
+                "meaning": "Mobile Switching Office",
+                "fullName": "Mobile Switching Office",
+                "category": "缩略词"
+          },
+          {
+                "id": 1022,
+                "word": "PSTN",
+                "meaning": "Public Switched Telephone Network",
+                "fullName": "Public Switched Telephone Network",
+                "category": "缩略词"
+          },
+          {
+                "id": 1023,
+                "word": "TDM",
+                "meaning": "Time Division Multiplexing",
+                "fullName": "Time Division Multiplexing",
+                "category": "缩略词"
+          },
+          {
+                "id": 1024,
+                "word": "PCM",
+                "meaning": "Pulse Code Modulation",
+                "fullName": "Pulse Code Modulation",
+                "category": "缩略词"
+          },
+          {
+                "id": 1025,
+                "word": "FDM",
+                "meaning": "Frequency-division multiplexing",
+                "fullName": "Frequency-division multiplexing",
+                "category": "缩略词"
+          },
+          {
+                "id": 1026,
+                "word": "PCS",
+                "meaning": "Personal Communication Service",
+                "fullName": "Personal Communication Service",
+                "category": "缩略词"
+          },
+          {
+                "id": 1027,
+                "word": "CPU",
+                "meaning": "Central Processing Unit",
+                "fullName": "Central Processing Unit",
+                "category": "缩略词"
+          },
+          {
+                "id": 1028,
+                "word": "RAM",
+                "meaning": "Random Access Memory",
+                "fullName": "Random Access Memory",
+                "category": "缩略词"
+          },
+          {
+                "id": 1029,
+                "word": "CD",
+                "meaning": "Compact Disc",
+                "fullName": "Compact Disc",
+                "category": "缩略词"
+          },
+          {
+                "id": 1030,
+                "word": "DVD",
+                "meaning": "Digital Video Disk",
+                "fullName": "Digital Video Disk",
+                "category": "缩略词"
+          },
+          {
+                "id": 1031,
+                "word": "IDE",
+                "meaning": "Integrated Drive Electronics",
+                "fullName": "Integrated Drive Electronics",
+                "category": "缩略词"
+          },
+          {
+                "id": 1032,
+                "word": "SATA",
+                "meaning": "Serial Advanced Technology Attachment",
+                "fullName": "Serial Advanced Technology Attachment",
+                "category": "缩略词"
+          },
+          {
+                "id": 1033,
+                "word": "USB",
+                "meaning": "Universal Serial Bus",
+                "fullName": "Universal Serial Bus",
+                "category": "缩略词"
+          },
+          {
+                "id": 1034,
+                "word": "VGA",
+                "meaning": "Video Graphics Array",
+                "fullName": "Video Graphics Array",
+                "category": "缩略词"
+          },
+          {
+                "id": 1035,
+                "word": "DVI",
+                "meaning": "Digital Video Interactive",
+                "fullName": "Digital Video Interactive",
+                "category": "缩略词"
+          },
+          {
+                "id": 1036,
+                "word": "HDMI",
+                "meaning": "High-Definition Multimedia Interface",
+                "fullName": "High-Definition Multimedia Interface",
+                "category": "缩略词"
+          },
+          {
+                "id": 1037,
+                "word": "RCA",
+                "meaning": "Radio Corporation of America",
+                "fullName": "Radio Corporation of America",
+                "category": "缩略词"
+          },
+          {
+                "id": 1038,
+                "word": "POST",
+                "meaning": "power-on self-test",
+                "fullName": "power-on self-test",
+                "category": "缩略词"
+          },
+          {
+                "id": 1039,
+                "word": "OS",
+                "meaning": "Operating System",
+                "fullName": "Operating System",
+                "category": "缩略词"
+          },
+          {
+                "id": 1040,
+                "word": "CAD",
+                "meaning": "Computer Aided Design",
+                "fullName": "Computer Aided Design",
+                "category": "缩略词"
+          },
+          {
+                "id": 1041,
+                "word": "EDA",
+                "meaning": "Electronic Design Automation",
+                "fullName": "Electronic Design Automation",
+                "category": "缩略词"
+          },
+          {
+                "id": 1042,
+                "word": "HDL",
+                "meaning": "Hardware Description Language",
+                "fullName": "Hardware Description Language",
+                "category": "缩略词"
+          },
+          {
+                "id": 1043,
+                "word": "ASIC",
+                "meaning": "Application Specific Integrated Circuit",
+                "fullName": "Application Specific Integrated Circuit",
+                "category": "缩略词"
+          },
+          {
+                "id": 1044,
+                "word": "PLD",
+                "meaning": "Programmable Logic Device",
+                "fullName": "Programmable Logic Device",
+                "category": "缩略词"
+          },
+          {
+                "id": 1045,
+                "word": "PLA",
+                "meaning": "Programmable Logic Array",
+                "fullName": "Programmable Logic Array",
+                "category": "缩略词"
+          },
+          {
+                "id": 1046,
+                "word": "FPGA",
+                "meaning": "Field Programmable Gate Array",
+                "fullName": "Field Programmable Gate Array",
+                "category": "缩略词"
+          },
+          {
+                "id": 1047,
+                "word": "RTL",
+                "meaning": "Register Transfer Level",
+                "fullName": "Register Transfer Level",
+                "category": "缩略词"
+          },
+          {
+                "id": 1048,
+                "word": "OTP",
+                "meaning": "one-time programmable",
+                "fullName": "one-time programmable",
+                "category": "缩略词"
+          },
+          {
+                "id": 1049,
+                "word": "ASIC",
+                "meaning": "Application-Specific Integrated Circuit",
+                "fullName": "Application-Specific Integrated Circuit",
+                "category": "缩略词"
+          },
+          {
+                "id": 1050,
+                "word": "ASSP",
+                "meaning": "Application-Specific Standard Part",
+                "fullName": "Application-Specific Standard Part",
+                "category": "缩略词"
+          },
+          {
+                "id": 1051,
+                "word": "NRE",
+                "meaning": "nonrecurring engineering",
+                "fullName": "nonrecurring engineering",
+                "category": "缩略词"
+          },
+          {
+                "id": 1052,
+                "word": "SDR",
+                "meaning": "Software-defined Radio",
+                "fullName": "Software-defined Radio",
+                "category": "缩略词"
+          },
+          {
+                "id": 1053,
+                "word": "DSP",
+                "meaning": "Digital Signal Processing",
+                "fullName": "Digital Signal Processing",
+                "category": "缩略词"
+          },
+          {
+                "id": 1054,
+                "word": "RC",
+                "meaning": "Reconfigurable Computing",
+                "fullName": "Reconfigurable Computing",
+                "category": "缩略词"
+          },
+          {
+                "id": 1055,
+                "word": "HDL",
+                "meaning": "Hardware Design Language",
+                "fullName": "Hardware Design Language",
+                "category": "缩略词"
+          },
+          {
+                "id": 1056,
+                "word": "IEEE",
+                "meaning": "Institute of Electrical and Electronic Engineers",
+                "fullName": "Institute of Electrical and Electronic Engineers",
+                "category": "缩略词"
+          },
+          {
+                "id": 1057,
+                "word": "A/D",
+                "meaning": "Analog-to-Digital",
+                "fullName": "Analog-to-Digital",
+                "category": "缩略词"
+          },
+          {
+                "id": 1058,
+                "word": "D/A",
+                "meaning": "Digital-to-Analog",
+                "fullName": "Digital-to-Analog",
+                "category": "缩略词"
+          },
+          {
+                "id": 1059,
+                "word": "GPP",
+                "meaning": "General Purpose Processor",
+                "fullName": "General Purpose Processor",
+                "category": "缩略词"
+          },
+          {
+                "id": 1060,
+                "word": "MMX",
+                "meaning": "Multi-Media Extension",
+                "fullName": "Multi-Media Extension",
+                "category": "缩略词"
+          },
+          {
+                "id": 1061,
+                "word": "FFT",
+                "meaning": "Fast Fourier Transform",
+                "fullName": "Fast Fourier Transform",
+                "category": "缩略词"
+          },
+          {
+                "id": 1062,
+                "word": "PCB",
+                "meaning": "Printed Circuit Board",
+                "fullName": "Printed Circuit Board",
+                "category": "缩略词"
+          },
+          {
+                "id": 1063,
+                "word": "MAC",
+                "meaning": "Multiplication and Accumulation",
+                "fullName": "Multiplication and Accumulation",
+                "category": "缩略词"
+          },
+          {
+                "id": 1064,
+                "word": "PGA",
+                "meaning": "Programmable Gain Amplifier",
+                "fullName": "Programmable Gain Amplifier",
+                "category": "缩略词"
+          },
+          {
+                "id": 1065,
+                "word": "ADC",
+                "meaning": "Analog to Digital Converter",
+                "fullName": "Analog to Digital Converter",
+                "category": "缩略词"
+          },
+          {
+                "id": 1066,
+                "word": "DAC",
+                "meaning": "Digital to Analog Converter",
+                "fullName": "Digital to Analog Converter",
+                "category": "缩略词"
+          },
+          {
+                "id": 1067,
+                "word": "CCD",
+                "meaning": "Charge Coupled Device",
+                "fullName": "Charge Coupled Device",
+                "category": "缩略词"
+          },
+          {
+                "id": 1068,
+                "word": "ADSL",
+                "meaning": "Asymmetrical Digital Subscriber Loop",
+                "fullName": "Asymmetrical Digital Subscriber Loop",
+                "category": "缩略词"
+          },
+          {
+                "id": 1069,
+                "word": "SMS",
+                "meaning": "Short Message Service",
+                "fullName": "Short Message Service",
+                "category": "缩略词"
+          },
+          {
+                "id": 1070,
+                "word": "QoS",
+                "meaning": "quality-of-service",
+                "fullName": "quality-of-service",
+                "category": "缩略词"
+          },
+          {
+                "id": 1071,
+                "word": "VHS",
+                "meaning": "Video Home System",
+                "fullName": "Video Home System",
+                "category": "缩略词"
+          },
+          {
+                "id": 1072,
+                "word": "DSSS",
+                "meaning": "Direct Sequence Spread Spectrum",
+                "fullName": "Direct Sequence Spread Spectrum",
+                "category": "缩略词"
+          },
+          {
+                "id": 1073,
+                "word": "IP",
+                "meaning": "Internet Protocol",
+                "fullName": "Internet Protocol",
+                "category": "缩略词"
+          },
+          {
+                "id": 1074,
+                "word": "MRI",
+                "meaning": "Magnetic Resonance Imaging",
+                "fullName": "Magnetic Resonance Imaging",
+                "category": "缩略词"
+          },
+          {
+                "id": 1075,
+                "word": "DCT",
+                "meaning": "Discrete Cosine Transform",
+                "fullName": "Discrete Cosine Transform",
+                "category": "缩略词"
+          },
+          {
+                "id": 1076,
+                "word": "LCD",
+                "meaning": "Liquid Crystal Display",
+                "fullName": "Liquid Crystal Display",
+                "category": "缩略词"
+          },
+          {
+                "id": 1077,
+                "word": "TIFF",
+                "meaning": "Tagged Image File Format",
+                "fullName": "Tagged Image File Format",
+                "category": "缩略词"
+          },
+          {
+                "id": 1078,
+                "word": "ISR",
+                "meaning": "Interrupt Service Routine",
+                "fullName": "Interrupt Service Routine",
+                "category": "缩略词"
+          },
+          {
+                "id": 1079,
+                "word": "AWG",
+                "meaning": "Arbitrary Waveform Generator",
+                "fullName": "Arbitrary Waveform Generator",
+                "category": "缩略词"
+          },
+          {
+                "id": 1080,
+                "word": "DG",
+                "meaning": "Data Generator",
+                "fullName": "Data Generator",
+                "category": "缩略词"
+          }
+    ];
+
+    const abbreviationChineseMap = {"LSI": "大规模集成", "VLSI": "超大规模集成", "MOS": "金属氧化物半导体", "CMOS": "互补金属氧化物半导体", "ECL": "发射极耦合逻辑", "ALU": "算术逻辑单元", "BIOS": "基本输入输出系统", "GBW": "增益带宽", "DC": "直流电", "AC": "交流电", "GSM": "全球移动通信系统", "SCR": "可控硅整流器", "TCXO": "温度补偿晶体振荡器", "VCO": "压控振荡器", "PLL": "锁相环", "VSWR": "电压驻波比", "FCC": "联邦通信委员会", "PTT": "邮电管理局", "CB": "民用频段", "MTSO": "移动电话交换局", "MSC": "移动交换中心", "PSTN": "公共交换电话网络", "TDM": "时分复用", "PCM": "脉冲编码调制", "FDM": "频分复用", "PCS": "个人通信服务", "CPU": "中央处理器", "RAM": "随机存取存储器", "CD": "光盘", "DVD": "数字视频光盘", "IDE": "集成驱动电子设备", "SATA": "串行高级技术附件", "USB": "通用串行总线", "VGA": "视频图形阵列", "DVI": "数字视频接口", "HDMI": "高清多媒体接口", "RCA": "美国无线电公司", "POST": "开机自检", "OS": "操作系统", "CAD": "计算机辅助设计", "EDA": "电子设计自动化", "HDL": "硬件描述语言", "ASIC": "专用集成电路", "PLD": "可编程逻辑器件", "PLA": "可编程逻辑阵列", "FPGA": "现场可编程门阵列", "RTL": "寄存器传输级", "OTP": "一次性可编程", "ASSP": "专用标准产品", "NRE": "非经常性工程费用", "SDR": "软件定义无线电", "DSP": "数字信号处理", "RC": "可重构计算", "IEEE": "电气与电子工程师协会", "A/D": "模数转换", "D/A": "数模转换", "GPP": "通用处理器", "MMX": "多媒体扩展", "FFT": "快速傅里叶变换", "PCB": "印刷电路板", "MAC": "乘法累加", "PGA": "可编程增益放大器", "ADC": "模数转换器", "DAC": "数模转换器", "CCD": "电荷耦合器件", "ADSL": "非对称数字用户线路", "SMS": "短消息服务", "QoS": "服务质量", "VHS": "家用录像系统", "DSSS": "直接序列扩频", "IP": "互联网协议", "MRI": "磁共振成像", "DCT": "离散余弦变换", "LCD": "液晶显示器", "TIFF": "标签图像文件格式", "ISR": "中断服务程序", "AWG": "任意波形发生器", "DG": "数据发生器"};
+
+    let words = [];
+    let currentMode = "library";
+    let memoryIndex = 0;
+    let reciteIndex = 0;
+    let writeIndex = 0;
+    let questionIndex = 0;
+    let questionDirection = "enToCn";
+    let writeChecked = false;
+    let questionChecked = false;
+    let writeOrder = [];
+    let questionOrder = [];
+    let libraryViewMode = "global";
+    let selectedCategory = null;
+
+    function init() {
+      const saved = localStorage.getItem("techVocabWords_abbr_fullname_v12");
+
+      if (saved) {
+        words = JSON.parse(saved);
+        enrichAbbreviationChinese();
+      } else {
+        words = defaultWords.map(item => ({
+          ...item,
+          status: "new",
+          wrongCount: 0,
+          rightCount: 0,
+          reviewCount: 0,
+          lastReviewTime: null
+        }));
+        enrichAbbreviationChinese();
+        saveWords();
+      }
+
+      renderAll();
+      loadCurrentCards();
+      bindKeyboardShortcuts();
+      bindMobileTouchGestures();
+    }
+
+    function saveWords() {
+      localStorage.setItem("techVocabWords_abbr_fullname_v12", JSON.stringify(words));
+    }
+
+    function enrichAbbreviationChinese() {
+      words.forEach(word => {
+        if (word.fullName) {
+          word.zhMeaning = abbreviationChineseMap[word.word] || word.zhMeaning || "暂无中文翻译";
+        }
+      });
+    }
+
+    function getDisplayMeaning(word) {
+      return word && word.fullName ? (word.zhMeaning || "暂无中文翻译") : word.meaning;
+    }
+
+    function getAnswerText(word) {
+      if (!word) return "";
+      if (word.fullName) {
+        return `
+          <div class="answer-line"><span class="answer-label">缩略词：</span><span class="answer-main">${word.word}</span></div>
+          <div class="answer-line"><span class="answer-full">${word.fullName}</span></div>
+          <div class="answer-line"><span class="answer-label">中文：</span><span class="answer-cn">${getDisplayMeaning(word)}</span></div>
+        `;
+      }
+      return `
+        <div class="answer-line"><span class="answer-label">英文：</span><span class="answer-main">${word.word}</span></div>
+        <div class="answer-line"><span class="answer-label">中文：</span><span class="answer-cn">${word.meaning}</span></div>
+      `;
+    }
+
+    function switchMode(mode, btn) {
+      currentMode = mode;
+
+      document.querySelectorAll(".mode-panel").forEach(panel => {
+        panel.classList.remove("show");
+      });
+
+      document.getElementById(mode).classList.add("show");
+
+      document.querySelectorAll(".toolbar button").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      btn.classList.add("active");
+
+      if (mode === "library") {
+        renderLibrary();
+        setTimeout(() => {
+          const scrollBox = document.getElementById("libraryScrollBox");
+          if (scrollBox) scrollBox.focus();
+        }, 50);
+      }
+      if (mode === "wrong") renderWrongList();
+      if (mode === "memory") showMemoryWord();
+      if (mode === "recite") showReciteWord();
+      if (mode === "write") showWriteWord();
+      if (mode === "question") showQuestion();
+    }
+
+    function scrollLibraryByKeyboard(event) {
+      if (currentMode !== "library") return false;
+
+      const scrollBox = document.getElementById("libraryScrollBox");
+      if (!scrollBox) return false;
+
+      const keyMap = {
+        ArrowDown: 80,
+        ArrowUp: -80,
+        PageDown: 420,
+        PageUp: -420
+      };
+
+      if (!(event.key in keyMap)) return false;
+
+      const activeTag = document.activeElement.tagName.toLowerCase();
+      if (activeTag === "input" || activeTag === "textarea") return false;
+
+      event.preventDefault();
+      scrollBox.scrollTop += keyMap[event.key];
+      return true;
+    }
+
+    function applyWordDisplayClass(elementId, wordText) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      el.classList.remove("long-word", "abbr-word");
+
+      const text = String(wordText || "");
+      const isAbbreviation = /^[A-Z0-9/.-]+$/.test(text);
+
+      if (isAbbreviation) {
+        el.classList.add("abbr-word");
+      } else if (text.length >= 12) {
+        el.classList.add("long-word");
+      }
+    }
+
+    function bindMobileTouchGestures() {
+      const panels = [
+        {
+          id: "memory",
+          cardSelector: "#memory .card",
+          tap: null,
+          left: nextMemoryWord,
+          right: prevMemoryWord
+        },
+        {
+          id: "recite",
+          cardSelector: "#recite .card",
+          tap: toggleReciteAnswer,
+          left: nextReciteWord,
+          right: prevReciteWord
+        },
+        {
+          id: "write",
+          cardSelector: "#write .card",
+          tap: toggleWriteCheck,
+          left: nextWriteWord,
+          right: prevWriteWord
+        },
+        {
+          id: "question",
+          cardSelector: "#question .card",
+          tap: toggleQuestionCheck,
+          left: nextQuestion,
+          right: prevQuestion
+        }
+      ];
+
+      panels.forEach(panel => {
+        const card = document.querySelector(panel.cardSelector);
+        if (!card) return;
+
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+
+        card.addEventListener("touchstart", function(event) {
+          if (!event.touches || event.touches.length !== 1) return;
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+          startTime = Date.now();
+        }, { passive: true });
+
+        card.addEventListener("touchend", function(event) {
+          if (currentMode !== panel.id) return;
+          if (!event.changedTouches || event.changedTouches.length !== 1) return;
+
+          const targetTag = event.target.tagName.toLowerCase();
+          if (targetTag === "input" || targetTag === "button" || targetTag === "textarea") return;
+
+          const endX = event.changedTouches[0].clientX;
+          const endY = event.changedTouches[0].clientY;
+          const dx = endX - startX;
+          const dy = endY - startY;
+          const elapsed = Date.now() - startTime;
+
+          const isSwipe = Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4;
+          const isTap = Math.abs(dx) < 15 && Math.abs(dy) < 15 && elapsed < 450;
+
+          if (isSwipe) {
+            event.preventDefault();
+            if (dx < 0) {
+              panel.left();
+            } else {
+              panel.right();
+            }
+            return;
+          }
+
+          if (isTap && panel.tap) {
+            event.preventDefault();
+            panel.tap();
+          }
+        }, { passive: false });
+      });
+    }
+
+    function bindKeyboardShortcuts() {
+      document.addEventListener("keydown", function(event) {
+        if (scrollLibraryByKeyboard(event)) return;
+
+        const activeTag = document.activeElement.tagName.toLowerCase();
+
+        if (currentMode === "memory") {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            nextMemoryWord();
+          }
+
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            prevMemoryWord();
+          }
+        }
+
+        if (currentMode === "recite") {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            nextReciteWord();
+          }
+
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            prevReciteWord();
+          }
+
+          if (event.code === "Space" && activeTag !== "input") {
+            event.preventDefault();
+            toggleReciteAnswer();
+          }
+        }
+
+        if (currentMode === "write") {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            nextWriteWord();
+          }
+
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            prevWriteWord();
+          }
+
+          if (event.code === "Space") {
+            event.preventDefault();
+            toggleWriteCheck();
+          }
+        }
+
+        if (currentMode === "question") {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            nextQuestion();
+          }
+
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            prevQuestion();
+          }
+
+          if (event.code === "Space") {
+            event.preventDefault();
+            toggleQuestionCheck();
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      renderLibrary();
+      renderWrongList();
+    }
+
+    function getStatusText(status) {
+      if (status === "mastered") return "已掌握";
+      if (status === "learning") return "学习中";
+      if (status === "wrong") return "错题";
+      return "未学习";
+    }
+
+    function getFilteredWords() {
+      return words;
+    }
+
+    function setLibraryViewMode(mode) {
+      libraryViewMode = mode;
+      selectedCategory = null;
+
+      document.getElementById("globalLibraryBtn").classList.toggle("active", mode === "global");
+      document.getElementById("localLibraryBtn").classList.toggle("active", mode === "local");
+
+      renderLibrary();
+      setTimeout(() => {
+        const scrollBox = document.getElementById("libraryScrollBox");
+        if (scrollBox) scrollBox.focus();
+      }, 50);
+    }
+
+    function renderLibrary() {
+      if (libraryViewMode === "local") {
+        renderLocalLibrary();
+      } else {
+        renderGlobalLibrary();
+      }
+    }
+
+    function renderGlobalLibrary() {
+      const list = document.getElementById("libraryList");
+      const data = getFilteredWords();
+
+      if (data.length === 0) {
+        list.innerHTML = '<div class="empty">没有找到相关单词</div>';
+        return;
+      }
+
+      list.innerHTML = `<div class="word-list" id="libraryScrollBox" tabindex="0">${data.map(w => `
+        <div class="word-item">
+          <div>
+            <div class="word-title">${w.word}</div>
+            <div class="word-meaning">${getDisplayMeaning(w)}</div>
+            ${w.fullName ? `<div class="word-info">完整名称：${w.fullName}</div>` : ""}
+            <div class="word-info">分类：${w.category} ｜ 状态：${getStatusText(w.status)} ｜ 错误：${w.wrongCount} 次</div>
+          </div>
+          <button onclick="markWordMastered(${w.id})">掌握</button>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function renderLocalLibrary() {
+      const list = document.getElementById("libraryList");
+      const data = getFilteredWords();
+
+      if (data.length === 0) {
+        list.innerHTML = '<div class="empty">没有找到相关单词</div>';
+        return;
+      }
+
+      const groups = groupWordsByCategory(data);
+
+      if (selectedCategory) {
+        const categoryWords = groups[selectedCategory] || [];
+
+        list.innerHTML = `
+          <div class="actions" style="justify-content:flex-start; margin-top:0;">
+            <button class="gray" onclick="backToCategoryList()">返回分类框架</button>
+          </div>
+          <h3 style="font-size:24px; margin:18px 0 8px;">${selectedCategory}</h3>
+          <p class="small">当前分类共有 ${categoryWords.length} 个单词。</p>
+          <div class="word-list" id="libraryScrollBox" tabindex="0">
+            ${categoryWords.map(w => `
+              <div class="word-item">
+                <div>
+                  <div class="word-title">${w.word}</div>
+                  <div class="word-meaning">${getDisplayMeaning(w)}</div>
+                  ${w.fullName ? `<div class="word-info">完整名称：${w.fullName}</div>` : ""}
+                  <div class="word-info">分类：${w.category} ｜ 状态：${getStatusText(w.status)} ｜ 错误：${w.wrongCount} 次</div>
+                </div>
+                <button onclick="markWordMastered(${w.id})">掌握</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      const categoryNames = Object.keys(groups).sort((a, b) => a.localeCompare(b, "zh-CN"));
+
+      list.innerHTML = `
+        <div class="category-grid">
+          ${categoryNames.map(category => {
+            const categoryWords = groups[category];
+            const preview = categoryWords.slice(0, 5).map(w => w.word).join("、");
+            return `
+              <div class="category-card" onclick="openCategory('${escapeForOnClick(category)}')">
+                <div class="category-title">${category}</div>
+                <div class="category-count">${categoryWords.length} 个单词</div>
+                <div class="category-preview">${preview}${categoryWords.length > 5 ? " ..." : ""}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function groupWordsByCategory(data) {
+      return data.reduce((groups, word) => {
+        if (!groups[word.category]) {
+          groups[word.category] = [];
+        }
+        groups[word.category].push(word);
+        return groups;
+      }, {});
+    }
+
+    function openCategory(category) {
+      selectedCategory = category;
+      renderLibrary();
+    }
+
+    function backToCategoryList() {
+      selectedCategory = null;
+      renderLibrary();
+    }
+
+    function escapeForOnClick(text) {
+      return String(text).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderWrongList() {
+      const list = document.getElementById("wrongList");
+      const data = words.filter(w => w.status === "wrong" || w.wrongCount > 0);
+
+      if (data.length === 0) {
+        list.innerHTML = '<div class="empty">目前没有错题，继续保持。</div>';
+        return;
+      }
+
+      list.innerHTML = data.map(w => `
+        <div class="word-item">
+          <div>
+            <div class="word-title">${w.word}</div>
+            <div class="word-meaning">${getDisplayMeaning(w)}</div>
+            ${w.fullName ? `<div class="word-info">完整名称：${w.fullName}</div>` : ""}
+            <div class="word-info">分类：${w.category} ｜ 错误：${w.wrongCount} 次 ｜ 正确：${w.rightCount} 次</div>
+          </div>
+          <button class="success" onclick="removeFromWrong(${w.id})">移出错题本</button>
+        </div>
+      `).join("");
+    }
+
+    function getOrderedWords(mode) {
+      const base = getPriorityWords();
+
+      if (mode === "write") {
+        if (!writeOrder.length || writeOrder.length !== base.length) {
+          writeOrder = base.map(w => w.id);
+        }
+        return writeOrder.map(id => base.find(w => w.id === id)).filter(Boolean);
+      }
+
+      if (mode === "question") {
+        if (!questionOrder.length || questionOrder.length !== base.length) {
+          questionOrder = base.map(w => w.id);
+        }
+        return questionOrder.map(id => base.find(w => w.id === id)).filter(Boolean);
+      }
+
+      return base;
+    }
+
+    function truncateRailMeaning(text, maxLength = 5) {
+      const str = String(text || "");
+      return str.length > maxLength ? str.slice(0, maxLength) + "..." : str;
+    }
+
+    function renderWordRail(mode, currentIndex) {
+      const railId = mode + "Rail";
+      const rail = document.getElementById(railId);
+      if (!rail) return;
+
+      const data = getOrderedWords(mode);
+      if (!data.length) {
+        rail.innerHTML = "";
+        return;
+      }
+
+      currentIndex = normalizeIndex(currentIndex, data.length);
+
+      rail.innerHTML = data.map((w, i) => {
+        const currentClass = i === currentIndex ? "current" : "";
+        const wrongClass = (w.status === "wrong" || w.wrongCount > 0) ? "wrong-mark" : "";
+        const shortMeaning = truncateRailMeaning(w.meaning);
+        return `<div class="rail-item ${currentClass} ${wrongClass}" data-index="${i}" onclick="jumpToWord('${mode}', ${i})" title="${w.word}：${getDisplayMeaning(w)}">
+          <span class="rail-word">${w.word}</span>
+          <span class="rail-meaning">${shortMeaning}</span>
+        </div>`;
+      }).join("");
+
+      bindRailWheel(rail);
+
+      setTimeout(() => {
+        const current = rail.querySelector(".rail-item.current");
+        if (current) {
+          current.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      }, 30);
+    }
+
+    function bindRailWheel(rail) {
+      if (rail.dataset.wheelBound === "1") return;
+      rail.dataset.wheelBound = "1";
+
+      rail.addEventListener("wheel", function(event) {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+          event.preventDefault();
+          rail.scrollLeft += event.deltaY;
+        }
+      }, { passive: false });
+    }
+
+    function jumpToWord(mode, index) {
+      if (mode === "memory") {
+        memoryIndex = index;
+        showMemoryWord();
+      }
+
+      if (mode === "recite") {
+        reciteIndex = index;
+        showReciteWord();
+      }
+
+      if (mode === "write") {
+        writeIndex = index;
+        showWriteWord();
+      }
+
+      if (mode === "question") {
+        questionIndex = index;
+        showQuestion();
+      }
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function shuffleWriteMode() {
+      const base = getPriorityWords();
+      writeOrder = shuffleArray(base.map(w => w.id));
+      writeIndex = 0;
+      showWriteWord();
+    }
+
+    function shuffleQuestionMode() {
+      const base = getPriorityWords();
+      questionOrder = shuffleArray(base.map(w => w.id));
+      questionIndex = 0;
+      showQuestion();
+    }
+
+    function loadCurrentCards() {
+      showMemoryWord();
+      showReciteWord();
+      showWriteWord();
+      showQuestion();
+    }
+
+    function getPriorityWords() {
+      return [
+        ...words.filter(w => w.status === "wrong"),
+        ...words.filter(w => w.status === "learning"),
+        ...words.filter(w => w.status === "new"),
+        ...words.filter(w => w.status === "mastered")
+      ];
+    }
+
+    function normalizeIndex(index, length) {
+      return ((index % length) + length) % length;
+    }
+
+    function getCurrentByIndex(index, mode = null) {
+      const data = mode ? getOrderedWords(mode) : getPriorityWords();
+      if (!data.length) return null;
+      return data[normalizeIndex(index, data.length)];
+    }
+
+    function showMemoryWord() {
+      const data = getPriorityWords();
+      if (!data.length) return;
+
+      memoryIndex = normalizeIndex(memoryIndex, data.length);
+      const w = data[memoryIndex];
+
+      document.getElementById("memoryWord").innerText = w.word;
+      applyWordDisplayClass("memoryWord", w.word);
+      if (w.fullName) {
+        document.getElementById("memoryMeaning").innerText = w.fullName;
+        document.getElementById("memoryMeaning").className = "abbr-full";
+        document.getElementById("memoryExtra").innerText = getDisplayMeaning(w);
+        document.getElementById("memoryExtra").className = "abbr-cn";
+      } else {
+        document.getElementById("memoryMeaning").innerText = w.meaning;
+        document.getElementById("memoryMeaning").className = "meaning";
+        document.getElementById("memoryExtra").innerText = "";
+        document.getElementById("memoryExtra").className = "extra";
+      }
+      document.getElementById("memoryTag").innerText = w.category;
+      renderWordRail("memory", memoryIndex);
+    }
+
+    function nextMemoryWord() {
+      memoryIndex++;
+      showMemoryWord();
+    }
+
+    function prevMemoryWord() {
+      memoryIndex--;
+      showMemoryWord();
+    }
+
+    function showReciteWord() {
+      const data = getPriorityWords();
+      if (!data.length) return;
+
+      reciteIndex = normalizeIndex(reciteIndex, data.length);
+      const w = data[reciteIndex];
+
+      document.getElementById("reciteWord").innerText = w.word;
+      applyWordDisplayClass("reciteWord", w.word);
+      if (w.fullName) {
+        document.getElementById("reciteMeaning").innerText = w.fullName;
+        document.getElementById("reciteMeaning").className = "abbr-full";
+        document.getElementById("reciteExtra").innerText = getDisplayMeaning(w);
+        document.getElementById("reciteExtra").className = "abbr-cn";
+      } else {
+        document.getElementById("reciteMeaning").innerText = w.meaning;
+        document.getElementById("reciteMeaning").className = "meaning";
+        document.getElementById("reciteExtra").innerText = "";
+        document.getElementById("reciteExtra").className = "extra";
+      }
+      document.getElementById("reciteMeaning").style.display = "none";
+      document.getElementById("reciteExtra").style.display = "none";
+      document.getElementById("reciteTag").innerText = w.category;
+      renderWordRail("recite", reciteIndex);
+    }
+
+    function toggleReciteAnswer() {
+      const meaning = document.getElementById("reciteMeaning");
+      const extra = document.getElementById("reciteExtra");
+      const isHidden = meaning.style.display === "none" || meaning.style.display === "";
+
+      meaning.style.display = isHidden ? "block" : "none";
+      extra.style.display = isHidden ? "block" : "none";
+    }
+
+    function nextReciteWord() {
+      reciteIndex++;
+      showReciteWord();
+    }
+
+    function prevReciteWord() {
+      reciteIndex--;
+      showReciteWord();
+    }
+
+    function showWriteWord() {
+      const data = getOrderedWords("write");
+      if (!data.length) return;
+
+      writeIndex = normalizeIndex(writeIndex, data.length);
+      const w = data[writeIndex];
+
+      writeChecked = false;
+      if (w.fullName) {
+        document.getElementById("writeMeaning").innerText = w.word;
+        document.getElementById("writeExtra").innerText = "缩略词默写：请根据缩略词写出英文全称";
+      } else {
+        document.getElementById("writeMeaning").innerText = w.meaning;
+        document.getElementById("writeExtra").innerText = "";
+      }
+      document.getElementById("writeTag").innerText = w.category;
+      document.getElementById("writeInput").value = "";
+      hideWriteAnswer();
+
+      renderWordRail("write", writeIndex);
+
+      setTimeout(() => {
+        if (currentMode === "write") document.getElementById("writeInput").focus();
+      }, 50);
+    }
+
+    function checkWriteAnswer() {
+      const w = getCurrentByIndex(writeIndex, "write");
+      if (!w) return;
+
+      const input = document.getElementById("writeInput").value.trim();
+      const result = document.getElementById("writeResult");
+
+      if (!input) {
+        result.className = "result correct";
+        result.innerHTML = `答案：<br>${getAnswerText(w)}`;
+        writeChecked = true;
+        return;
+      }
+
+      const expectedAnswer = w.fullName ? w.fullName : w.word;
+
+      if (normalizeAnswer(input) === normalizeAnswer(expectedAnswer)) {
+        result.className = "result correct";
+        result.innerHTML = `回答正确！<br>${getAnswerText(w)}`;
+
+        increaseRight(w.id);
+
+        const target = words.find(item => item.id === w.id);
+
+        if (target.rightCount >= 3) {
+          updateWordStatus(w.id, "mastered");
+        } else {
+          updateWordStatus(w.id, "learning");
+        }
+      } else {
+        result.className = "result wrong";
+        result.innerHTML = `回答错误。<br>${getAnswerText(w)}<div class="answer-line"><span class="answer-label">你的答案：</span>${input}</div>`;
+
+        updateWordStatus(w.id, "wrong");
+        increaseWrong(w.id);
+      }
+
+      writeChecked = true;
+    }
+
+    function hideWriteAnswer() {
+      const result = document.getElementById("writeResult");
+      result.className = "result";
+      result.innerHTML = "";
+      writeChecked = false;
+    }
+
+    function toggleWriteCheck() {
+      if (writeChecked) {
+        hideWriteAnswer();
+        setTimeout(() => {
+          if (currentMode === "write") document.getElementById("writeInput").focus();
+        }, 50);
+      } else {
+        checkWriteAnswer();
+      }
+    }
+
+    function handleWriteEnter(event) {
+      if (event.key === "Enter") {
+        checkWriteAnswer();
+      }
+    }
+
+    function nextWriteWord() {
+      writeIndex++;
+      showWriteWord();
+    }
+
+    function prevWriteWord() {
+      writeIndex--;
+      showWriteWord();
+    }
+
+    function showQuestion() {
+      const data = getOrderedWords("question");
+      if (!data.length) return;
+
+      questionIndex = normalizeIndex(questionIndex, data.length);
+
+      const w = data[questionIndex];
+
+      if (w.fullName) {
+        questionDirection = "abbrToFull";
+      } else {
+        questionDirection = Math.random() > 0.5 ? "enToCn" : "cnToEn";
+      }
+
+      let typeText = "";
+      let promptText = "";
+
+      if (questionDirection === "abbrToFull") {
+        typeText = "题目：根据缩略词写出英文全称";
+        promptText = w.word;
+      } else if (questionDirection === "enToCn") {
+        typeText = "题目：根据英文回答中文意思";
+        promptText = w.word;
+      } else {
+        typeText = "题目：根据中文意思回答英文";
+        promptText = w.meaning;
+      }
+
+      document.getElementById("questionType").innerText = typeText;
+      document.getElementById("questionPrompt").innerText = promptText;
+      applyWordDisplayClass("questionPrompt", promptText);
+      document.getElementById("questionExtra").innerText = w.fullName ? "缩略词题：请输入英文全称" : "";
+      document.getElementById("questionTag").innerText = w.category;
+      document.getElementById("questionInput").value = "";
+      document.getElementById("questionResult").className = "result";
+      document.getElementById("questionResult").innerHTML = "";
+      questionChecked = false;
+
+      renderWordRail("question", questionIndex);
+
+      setTimeout(() => {
+        if (currentMode === "question") document.getElementById("questionInput").focus();
+      }, 50);
+    }
+
+    function nextQuestion() {
+      questionIndex++;
+      showQuestion();
+    }
+
+    function prevQuestion() {
+      questionIndex--;
+      showQuestion();
+    }
+
+    function checkQuestionAnswer() {
+      const w = getCurrentByIndex(questionIndex, "question");
+      if (!w) return;
+
+      const input = document.getElementById("questionInput").value.trim();
+      const result = document.getElementById("questionResult");
+
+      if (!input) {
+        result.className = "result correct";
+        result.innerHTML = `答案：<br>${getAnswerText(w)}`;
+        questionChecked = true;
+        return;
+      }
+
+      let isCorrect = false;
+
+      if (questionDirection === "abbrToFull") {
+        isCorrect = normalizeAnswer(input) === normalizeAnswer(w.fullName);
+      } else if (questionDirection === "enToCn") {
+        isCorrect = normalizeChinese(input) === normalizeChinese(w.meaning);
+      } else {
+        isCorrect = normalizeAnswer(input) === normalizeAnswer(w.word);
+      }
+
+      if (isCorrect) {
+        result.className = "result correct";
+        result.innerHTML = `回答正确！<br>${getAnswerText(w)}`;
+
+        increaseRight(w.id);
+        updateWordStatus(w.id, "learning");
+      } else {
+        result.className = "result wrong";
+        result.innerHTML = `回答错误。<br>${getAnswerText(w)}<div class="answer-line"><span class="answer-label">你的答案：</span>${input}</div>`;
+
+        updateWordStatus(w.id, "wrong");
+        increaseWrong(w.id);
+      }
+
+      questionChecked = true;
+    }
+
+    function hideQuestionAnswer() {
+      const result = document.getElementById("questionResult");
+      result.className = "result";
+      result.innerHTML = "";
+      questionChecked = false;
+    }
+
+    function toggleQuestionCheck() {
+      if (questionChecked) {
+        hideQuestionAnswer();
+        setTimeout(() => {
+          if (currentMode === "question") document.getElementById("questionInput").focus();
+        }, 50);
+      } else {
+        checkQuestionAnswer();
+      }
+    }
+
+    function showQuestionAnswer() {
+      const w = getCurrentByIndex(questionIndex, "question");
+      if (!w) return;
+
+      const result = document.getElementById("questionResult");
+      result.className = "result correct";
+      result.innerHTML = `答案：<br>${getAnswerText(w)}`;
+      questionChecked = true;
+    }
+
+    function handleQuestionEnter(event) {
+      if (event.key === "Enter") {
+        checkQuestionAnswer();
+      }
+    }
+
+    function normalizeAnswer(str) {
+      return str.toLowerCase().replace(/\s+/g, "");
+    }
+
+    function normalizeChinese(str) {
+      return str.replace(/\s+/g, "").replace(/[，。,.、；;：:（）()]/g, "");
+    }
+
+    function updateWordStatus(id, status) {
+      const word = words.find(w => w.id === id);
+      if (!word) return;
+
+      word.status = status;
+      word.reviewCount++;
+      word.lastReviewTime = new Date().toISOString();
+
+      saveWords();
+      renderAll();
+    }
+
+    function increaseWrong(id) {
+      const word = words.find(w => w.id === id);
+      if (!word) return;
+
+      word.wrongCount++;
+      word.rightCount = 0;
+
+      saveWords();
+      renderAll();
+    }
+
+    function increaseRight(id) {
+      const word = words.find(w => w.id === id);
+      if (!word) return;
+
+      word.rightCount++;
+
+      if (word.rightCount >= 3 && word.wrongCount > 0) {
+        word.wrongCount = Math.max(0, word.wrongCount - 1);
+      }
+
+      saveWords();
+      renderAll();
+    }
+
+    function markWordMastered(id) {
+      const word = words.find(w => w.id === id);
+      if (!word) return;
+
+      word.status = "mastered";
+      word.rightCount = 3;
+
+      saveWords();
+      renderAll();
+    }
+
+    function removeFromWrong(id) {
+      const word = words.find(w => w.id === id);
+      if (!word) return;
+
+      word.status = "learning";
+      word.wrongCount = 0;
+      word.rightCount = 0;
+
+      saveWords();
+      renderAll();
+    }
+
+    function resetProgress() {
+      const yes = confirm("确定要重置所有学习记录吗？单词不会删除，但掌握状态、错题记录会清空。");
+
+      if (!yes) return;
+
+      words = defaultWords.map(item => ({
+        ...item,
+        status: "new",
+        wrongCount: 0,
+        rightCount: 0,
+        reviewCount: 0,
+        lastReviewTime: null
+      }));
+
+      saveWords();
+
+      memoryIndex = 0;
+      reciteIndex = 0;
+      writeIndex = 0;
+      questionIndex = 0;
+      writeChecked = false;
+      questionChecked = false;
+      writeOrder = [];
+      questionOrder = [];
+      selectedCategory = null;
+      libraryViewMode = "global";
+
+      renderAll();
+      loadCurrentCards();
+
+      alert("学习记录已重置。");
+    }
+
+    init();
+  </script>
+</body>
+</html>
